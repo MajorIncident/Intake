@@ -26,6 +26,11 @@ import {
   resetClassroomRepositoryForTesting
 } from '../api/_classroom.js';
 import { createClassroomStudentWritePolicy } from '../api/_classroomWritePolicy.js';
+import {
+  classExerciseHandler,
+  classStudentExerciseHandler,
+  classStudentExerciseReadyHandler
+} from '../api/_classroomExercise.js';
 import { instructorCaseStudyAssignHandler } from '../api/_protectedCaseStudies.js';
 import { PROTECTED_CASE_STUDY_MANIFEST } from '../api/protected-case-studies.manifest.js';
 import { projectTemplateState } from '../src/templates.js';
@@ -350,4 +355,61 @@ test('real SQL (#343): Instructor loads a protected Case Study into workspaces w
   assert.deepEqual(crossClass.body.results.map(result => result.status), ['not-found']);
   const [blueRow] = await sql`SELECT w.revision FROM classroom_workspaces cw JOIN collaboration_workspaces w ON w.id = cw.workspace_id WHERE cw.public_id = ${blue.id}::uuid`;
   assert.equal(blueRow.revision, 3);
+});
+
+test('real SQL (#317): two teams rehearse the staged Distributor Complaints exercise from start to completion', async () => {
+  const created = await call(classHandler(), { method: 'POST', body: { title: 'PSDM rehearsal', classPassword: 'kepnertregoe' } });
+  const instructor = created.body.instructorToken;
+  const workspaces = classWorkspacesHandler();
+  const teamA = (await call(workspaces, { method: 'POST', token: instructor, body: { kind: 'group', label: 'Team A', snapshot: {} } })).body.workspace;
+  const teamB = (await call(workspaces, { method: 'POST', token: instructor, body: { kind: 'group', label: 'Team B', snapshot: {} } })).body.workspace;
+  const participants = classParticipantsHandler();
+  const students = [];
+  for (const [id, name, team] of [['77777777-7777-4777-8777-777777777777', 'Ana', teamA], ['88888888-8888-4888-8888-888888888888', 'Ben', teamB]]) {
+    const admitted = await call(classAdmitHandler(), { method: 'POST', body: { joinCode: created.body.joinCode, participantId: id, displayName: name } });
+    await call(participants, { method: 'PATCH', token: instructor, body: { participantId: id, workspaceId: team.id } });
+    students.push(admitted.body.studentSessionToken);
+  }
+
+  const exercise = classExerciseHandler();
+  const draft = await call(exercise, { method: 'POST', token: instructor, body: { caseStudyId: 'distributor-complaints' } });
+  assert.equal(draft.statusCode, 201, JSON.stringify(draft.body));
+  let revision = draft.body.exercise.exerciseRevision;
+  const lifecycle = async action => {
+    const res = await call(exercise, { method: 'PATCH', token: instructor, body: { action, expectedRevision: revision } });
+    assert.equal(res.statusCode, 200, `${action}: ${JSON.stringify(res.body)}`);
+    revision = res.body.exercise.exerciseRevision;
+  };
+  const studentView = async token => {
+    const res = await call(classStudentExerciseHandler(), { method: 'GET', token });
+    assert.equal(res.statusCode, 200, JSON.stringify(res.body));
+    const text = JSON.stringify(res.body);
+    for (const marker of ['do not hand out', 'not to be purged', 'production chemist', 'Program Leader']) {
+      assert.equal(text.includes(marker), false, `Student payload leaked "${marker}"`);
+    }
+    return res.body.exercise;
+  };
+
+  await lifecycle('start');
+  for (const token of students) {
+    const view = await studentView(token);
+    assert.equal(view.currentStage.id, 'dc-discovery');
+    assert.equal(view.releasedContent.length, 8);
+  }
+  const ready = await call(classStudentExerciseReadyHandler(), { method: 'PUT', token: students[0], body: { ready: true } });
+  assert.equal(ready.statusCode, 200, JSON.stringify(ready.body));
+
+  for (const [index, stageId] of ['dc-describe', 'dc-distinctions', 'dc-test', 'dc-confirm'].entries()) {
+    await lifecycle('begin-debrief');
+    await lifecycle('advance');
+    for (const token of students) {
+      const view = await studentView(token);
+      assert.equal(view.currentStage.id, stageId);
+      assert.equal(view.releasedContent.length, 9 + index);
+    }
+  }
+  await lifecycle('begin-debrief');
+  await lifecycle('complete');
+  const [row] = await sql`SELECT status, current_stage_id FROM classroom_exercises WHERE case_study_id = 'distributor-complaints'`;
+  assert.equal(row.status, 'completed');
 });

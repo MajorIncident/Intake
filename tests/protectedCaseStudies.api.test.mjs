@@ -170,7 +170,7 @@ test('Student access is live-participant-bound and rejects Standalone collaborat
   assert.equal(payload.body.caseStudy.state.secretEvidence, 'answer-key-content');
 });
 
-test('Student catalog omits all Full state and withholds inline previews for staged cases', async () => {
+test('Student catalog omits all Full state and does not list staged cases at all (#317)', async () => {
   const { classrooms } = await setupClassroom();
   const stagedCase = {
     ...CASES[0],
@@ -189,8 +189,7 @@ test('Student catalog omits all Full state and withholds inline previews for sta
   const staged = res.body.caseStudies.find(item => item.id === 'staged-case');
   assert.equal(ordinary.participantCase.sections[0].body, 'A deviation was reported.');
   assert.equal('state' in ordinary, false);
-  assert.equal('state' in staged, false);
-  assert.equal('participantCase' in staged, false, 'staged participant content must come from released exercise stages');
+  assert.equal(staged, undefined, 'staged participant content comes only from released exercise stages');
   assert.equal(JSON.stringify(res.body.caseStudies).includes('future instructor answer'), false);
 });
 

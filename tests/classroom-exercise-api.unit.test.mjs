@@ -769,7 +769,7 @@ test('definition drift fails closed for Instructor and Student staged reads', as
   assert.equal(studentRead.statusCode, 409);
 });
 
-test('Student full Case Study payload cannot bypass a staged run, including after completion', async () => {
+test('Student full Case Study payload cannot bypass a staged run: before it exists, during it, and after completion (#317)', async () => {
   const { classrooms, workspaceRepo } = await setupClass();
   await admit(classrooms);
   await classrooms.assignParticipant(testTokenHash('A'), {
@@ -794,8 +794,8 @@ test('Student full Case Study payload cannot bypass a staged run, including afte
     headers: { authorization: 'Bearer ' + 'W'.repeat(43) },
     body: { caseStudyId: STAGED_CASE.id }
   }, beforeExercise);
-  assert.equal(beforeExercise.statusCode, 200);
-  assert.equal(beforeExercise.body.caseStudy.state.pre.oneLine.includes('COMPLETE SOURCE'), true);
+  assert.equal(beforeExercise.statusCode, 409, 'a staged Case Study is exercise-only for Students, even before an exercise exists');
+  assert.equal(JSON.stringify(beforeExercise.body).includes('COMPLETE SOURCE'), false);
 
   await classrooms.createExercise(testTokenHash('A'), {
     publicId: EXERCISE_ID,

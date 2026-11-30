@@ -91,7 +91,9 @@ Keep three concepts separate:
 
 `simulation.stages` references stable content IDs. Stage/content IDs must be unique and cross-references valid. Future-stage Student content must remain server-gated, not preloaded into browser assets. `simulation.stages[].intakeTargetIds` must come from the universal Intake target namespace: registered static/KT IDs or registered family IDs such as `possible-cause`. Never author learner/workspace-specific dynamic instance IDs such as `possible-cause.<cause.id>`.
 
-Do not infer or fabricate official stage boundaries from a completed `state`. Until authoritative case pages/evidence/facilitation material is supplied and reviewed, use synthetic staged definitions only in deterministic tests/fixtures rather than production authored Case Studies.
+Do not infer or fabricate official stage boundaries from a completed `state`. Author a production staged case only from reviewed official participant and instructor material, and document each stage's sources (the first, Distributor Complaints, is mapped in `docs/staged-case-distributor-complaints.md`). Otherwise use synthetic staged definitions only in deterministic tests/fixtures.
+
+A staged case is **exercise-only for Students**: not in their catalog, Full payload refused before/during/after an exercise, not loadable into workspaces, and never on the Standalone public allowlist. Student blocks summarize participant-visible facts; anything an official sample resolution marks Program Leader / instructor-only belongs in `instructorContent`, never in an optional Student release.
 
 Read `docs/classroom-staged-simulation.md` for the full lifecycle and authorization contract before adding or editing staged content.
 

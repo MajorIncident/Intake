@@ -1714,6 +1714,337 @@ const manifest = [
           }
         ]
       }
+    },
+    "simulation": {
+      "version": 1,
+      "studentContent": [
+        {
+          "id": "dc-assignment",
+          "kind": "prompt",
+          "title": "Your task: find the cause your way",
+          "body": "Read the case individually. Then, as a team: (1) decide what you think is causing the problem, (2) describe the approach you used to reach that answer, and (3) list three questions you want answered. Make your thinking visible in your team Intake. Do not wait for a method; use the way you would normally work."
+        },
+        {
+          "id": "dc-production-speed",
+          "kind": "evidence",
+          "title": "Note from your instructor",
+          "body": "This is a relatively high-speed production process. There may be a short curing time, but making a shoe takes about an hour in total, not days."
+        },
+        {
+          "id": "dc-company",
+          "kind": "narrative",
+          "title": "Soter Safety and the morning e-mails",
+          "body": "Soter Safety makes personal protective equipment; its protective footwear made the company an industry leader. The Executive Vice President (EVP) of Global Operations returns from a trip, unaware that a serious problem has been developing, and starts reading a string of e-mails from Sales, Maintenance, Engineering, Quality Control, Production and R&D."
+        },
+        {
+          "id": "dc-products",
+          "kind": "table",
+          "title": "Soter shoe product lines",
+          "headers": [
+            "Product",
+            "What it is for"
+          ],
+          "rows": [
+            [
+              "Medi-Lites",
+              "Adjustable, lightweight, slip-resistant shoes for medical professionals"
+            ],
+            [
+              "Cappers",
+              "Toe shields for hazardous workplaces"
+            ],
+            [
+              "T-Shields",
+              "Industrial work shoes protecting against crushing or puncture"
+            ],
+            [
+              "ESD-Shades",
+              "Shoes that neutralize electrostatic discharge in high-tech environments"
+            ]
+          ]
+        },
+        {
+          "id": "dc-process",
+          "kind": "narrative",
+          "title": "How the shoes are made and shipped",
+          "body": "Production starts with Phenol Fractionation, a precise high-temperature, high-pressure step that removes carbon, dyes, chemical additives and contaminants from scrap synthetic rubber so it can be recycled into a white base material. That base is combined with new synthetic rubber before colors and additives are blended in. For Medi-Lites only, ground natural latex is added to the blend; Cappers use a separately mixed polymer. Mixtures are molded into soles (Capper composites are formed), pre-assembled tops are attached, and the shoes are heat treated. Materials are managed just in time with in-process quality checks; finished inventory is kept to five days or less and shipped oldest first."
+        },
+        {
+          "id": "dc-shipping",
+          "kind": "table",
+          "title": "Delivery to distributors",
+          "headers": [
+            "Distributor distance",
+            "How shipped",
+            "Delivery time after order"
+          ],
+          "rows": [
+            [
+              "Within 250 miles (400 km)",
+              "Truck",
+              "Next day"
+            ],
+            [
+              "Over 250 miles, domestic",
+              "Air and ground",
+              "2-3 days"
+            ],
+            [
+              "International",
+              "Air and ground",
+              "4-5 days"
+            ]
+          ]
+        },
+        {
+          "id": "dc-messages",
+          "kind": "table",
+          "title": "What the e-mails report (summarized)",
+          "headers": [
+            "Date",
+            "From",
+            "What it says"
+          ],
+          "rows": [
+            [
+              "Tue 19 May",
+              "Sales",
+              "Some distributors report Medi-Lites with smudges: first PPE-2-Day (about 60 miles) yesterday, then Protection Central (200 miles) this morning. Both get next-day delivery; farther distributors may follow."
+            ],
+            [
+              "Wed 20 May",
+              "Maintenance",
+              "A 7 May thunderstorm: lightning hit a substation half a mile away and cut plant power. Surge protection and the generator worked and production stopped in a controlled way. Temperatures in a couple of machines, such as the Fractionator, fell briefly and were restored within about two hours; full production resumed that shift. QC saw no issues with output."
+            ],
+            [
+              "Thu 21 May",
+              "Sales",
+              "Almost fifty complaints about mottled, bluish discoloration in both Medi-Lite styles, seen as soon as boxes are opened. It cannot be wiped off with solvents. Work-Safe and Safety Partners report the same; returns are on the way. QC says Medi-Lites leave the line clean."
+            ],
+            [
+              "Thu 21 May",
+              "Engineering",
+              "Sooty black dust from finishing processes found on window frames and overhead fixtures. Heating and cooling intake filters were installed upside down and not fastened tightly by the HVAC vendor on 1 May; dust could be blown onto the line while rubber surfaces are still tacky."
+            ],
+            [
+              "Thu 21 May",
+              "Quality Control",
+              "Special inspection of all products leaving the line: 10% samples on 20 and 21 May were clean, and sampled finished-goods inventory looked normal."
+            ],
+            [
+              "Fri 22 May",
+              "Production Manager",
+              "Natural latex bales used on 7-8 May were purple at the center (improper curing); more, darker bales on 15 and 18 May. All were used with QC approval. This had not happened before."
+            ],
+            [
+              "Fri 22 May",
+              "R&D",
+              "All 26 Medi-Lite pairs returned by nearby distributors, in both colors, show blue-gray matter included in the light-colored rubber. All colors of ESD-Shades appear affected too. No other discoloration defects (wrong color, spotting, swirling, mismatched tops and bottoms). The purple in the latex is a surface oxide that does not change its physical properties, though fine particles could survive grinding and blending; analysis continues."
+            ],
+            [
+              "Fri 22 May",
+              "Sales",
+              "Complaints arrive every hour, now internationally: SafetyAsia is returning a very large ESD-Shade shipment; Seguridad-Uno and Völlig-sicher called; SafetyPros returned nearly half of a Medi-Lite order. Could something happen in transit?"
+            ]
+          ]
+        },
+        {
+          "id": "dc-president-call",
+          "kind": "narrative",
+          "title": "The President calls",
+          "body": "Dennis Soter, President and co-owner, calls the EVP: distributors are rejecting shoes, the company risks lasting damage to its reputation, and he needs to know exactly why this is happening, quickly. He expects it sorted out within the hour."
+        },
+        {
+          "id": "dc-specify-prompt",
+          "kind": "prompt",
+          "title": "Describe the problem",
+          "body": "Write a Problem Statement with one object and one deviation, with no suspected cause or fix. Then specify WHAT, WHERE, WHEN and EXTENT. For each IS, find a close IS NOT: something that could reasonably have the deviation but does not. Keep each fact in the dimension it answers. Where a fact is not known, record NMD and note who could find it out."
+        },
+        {
+          "id": "dc-dc-prompt",
+          "kind": "prompt",
+          "title": "Find causes with Distinctions and Changes",
+          "body": "First list possible causes from knowledge and experience. Then, for each IS/IS NOT pair, ask what is different, odd or unique about the IS compared with its IS NOT: new, factual, and true only of the IS. For each Distinction ask what changed in, on, around or about it, and when; use NKC when there is no known change. Ask how a change, a change plus a distinction, two changes, or a distinction could cause exactly this deviation. Record complete cause statements."
+        },
+        {
+          "id": "dc-test-prompt",
+          "kind": "prompt",
+          "title": "Test every possible cause",
+          "body": "For each possible cause and each IS/IS NOT pair, starting with WHAT object, ask: if this is the cause of the problem, how does it explain both the IS and the IS NOT? Record Y (explains, with the supporting fact), N (cannot explain: name the fact it fails), or A (explains only if a specific assumption is true). Keep testing the remaining causes even after one looks right. Then choose the Most Probable Cause by how well it explains the specification and how sensible, reasonable and simple its assumptions are, not just how few there are."
+        },
+        {
+          "id": "dc-confirm-prompt",
+          "kind": "prompt",
+          "title": "Choose the Most Probable Cause and plan confirmation",
+          "body": "State your Most Probable Cause and why its assumptions make the most sense. It is not yet the True Cause. Plan how to confirm it: which assumptions to verify, what to observe, what experiment could reproduce the effect, and, if you would try a fix, what result would show the cause was right. Say who does each step and by when. Then think beyond the fix: what else could this cause damage, where else could it occur, and what caused the cause?"
+        }
+      ],
+      "instructorContent": [
+        {
+          "id": "dc-teach-discovery",
+          "kind": "facilitation",
+          "title": "Discovery: clarify the task only",
+          "body": "No concepts have been taught yet: the purpose is to examine each team's current approach to finding the true cause, as a basis for comparison later. Form teams of 3-5; ask them to agree on the cause and a few key questions and to notice the process they use. Coach only to clarify instructions and do not hint at the mechanism. While they work, listen for: discussing fixes before the problem information is shared or causes are tested against facts; how information is organized and shared; key information left unused because nobody wrote it down; relevant information gathered but not usable without a process. Debrief only the causes identified and the questions the teams wanted answered. Official timing: 45 minutes (introduction 20, team work 15, debrief 10). The sample resolution is for Program Leader reference only: do not hand it out. (PSDM Instructor Reference, 19 April 2022, pp. 295-298.)"
+        },
+        {
+          "id": "dc-teach-specification",
+          "kind": "facilitation",
+          "title": "Describe the problem: blind specification",
+          "body": "Build the specification with the group from the discovery content. Problem Statement: \"Soter protective shoes have smudges\"; the deviation is mottled blue-gray discoloration in the rubber. Question to the void with WHAT/WHERE/WHEN/EXTENT IS and IS NOT questions. Some teams first split WHAT by shoe type (rubber-based vs composite-based) before naming Soter lines: not wrong, but different from the demonstration. WHERE on the object can be hard: Medi-Lites are all rubber with darker bottoms and lighter tops; ESD-Shades have leather or fabric tops, so smudges show on their light-colored rubber soles. Much EXTENT data is NMD; use it to reinforce gathering data rather than dismissing EXTENT. The Should is not an IS NOT. (pp. 297-301.)"
+        },
+        {
+          "id": "dc-exemplar-specification",
+          "kind": "exemplar",
+          "title": "Reference specification (do not hand out)",
+          "body": "WHAT object: IS Medi-Lites (blue and white), ESD-Shades (all colors); IS NOT T-Shields, Cappers. WHAT deviation: IS mottled blue-gray discoloration in the rubber part of the shoes; IS NOT other discoloration defects (wrong color, swirls, spots, mismatched tops and bottoms). WHERE geographically: IS nearby (PPE-2-Day, Protection Central), mid-distance (Work-Safe, Safety Partners) and long-distance distributors (SafetyAsia, Völlig-sicher, Seguridad-Uno, SafetyPros); IS NOT only one distance group, or in the plant at line or QC inspections, production areas or inventory. WHERE on the object: IS light-colored rubber components, included in the rubber; IS NOT fabric, hardware, dark-colored rubber, or the rubber surface. WHEN first: IS 18 May; IS NOT before or after. WHEN since: IS complaints daily (19-22 May), continuous; IS NOT sporadic, periodic or single. WHEN in the life cycle: IS as soon as distributors open the boxes; IS NOT during molding, assembly, QC or packaging. EXTENT: how many NMD (known: 50 complaints by 21 May, SafetyAsia whole shipment returned, SafetyPros half, 26 nearby-returned pairs all with inclusions); trend increasing vs decreasing or stable; size NMD; number NMD, spots throughout the affected rubber vs only certain areas. (pp. 300-301.)"
+        },
+        {
+          "id": "dc-teach-distinctions",
+          "kind": "facilitation",
+          "title": "Distinctions and Changes demonstration",
+          "body": "Make the three triggers for shifting to Distinctions and Changes visible: experience gives no useful causes, too many causes to test efficiently, or earlier hypotheses have been eliminated. A Distinction must be factual, new information and true only of the IS; no Distinction can be drawn from an NMD pair. Record dates for Changes and use NKC rather than forcing one. Demonstration part 1 (9:17) shows the EVP and QC finding the clue: asking what changed in, on, around or about the light-colored recycled rubber recalls the 7 May Fractionator temperature drop; with the time shoes spend in shipment, this yields a new possible cause that experience alone missed. It is a cause to test, not the answer. (pp. 303-310.)"
+        },
+        {
+          "id": "dc-exemplar-distinctions",
+          "kind": "exemplar",
+          "title": "Reference Distinctions, Changes and possible causes (do not hand out)",
+          "body": "Distinctions and Changes: lighter in color, NKC; made from uncolored (white) or light-colored recycled rubber, Change: temperature in the Fractionator dropped during the storm, 7 May; has spent time in shipment, NKC. Possible causes tested: (1) dust from windows and fixtures falls into rubber preparation or molding and, mixed in, creates discolored patches; (2) improperly installed filters let dust blow into rubber preparation or molding; (3) discolored natural latex from a recent shipment does not break down fully and, mixed in, creates discolored patches; (4) the power outage caused contamination not to be purged from the Fractionator, and bits of contaminant mixed with good compounds create discolored patches. (pp. 300-302, 309-310.)"
+        },
+        {
+          "id": "dc-debrief-testing",
+          "kind": "debrief",
+          "title": "Testing debrief",
+          "body": "Check that every cause was tested against every relevant pair, starting with WHAT object. Reference results: natural latex fails the first pair (N): it is used only in Medi-Lites, yet ESD-Shades are affected. The filter cause fails WHEN first (N): the problem would have shown before 18 May, most likely around 11 May. Window and fixture dust survives only if the dust is consistently blue-gray, gets molded into the light-colored components, entered at least nine days earlier and keeps arriving at an increasing rate. The Fractionator cause survives only if the contaminants turn blue-gray over time, took until 18 May to show (inventory plus shipping), kept flaking off in batches for a few days, and reached distributors over varying numbers of days. An A means the cause survives only if that assumption is true; keep it visible for confirmation. Do not stop testing when one cause looks plausible. Choose the MPC on explanatory fit and assumption quality: fewer assumptions is not automatically better. Demonstration part 2 (18:15). (pp. 300-302, 311-316.)"
+        },
+        {
+          "id": "dc-exemplar-resolution",
+          "kind": "exemplar",
+          "title": "Reference resolution (do not hand out)",
+          "body": "Most Probable Cause: the 7 May power outage caused contamination not to be purged from the Fractionator; contaminant bits mixed with good compounds and produced the blue-gray patches. It explains the light-colored shoes, the broad range of distributors and the inclusion in the rubber with reasonable, simple assumptions overall. It remains an MPC until confirmed. Confirmation in the reference: verify assumptions (production chemist tests whether the contaminants cause blue-gray discoloration over time; up to 9 days unless accelerated), observe (warehouse shift manager checks the oldest stock now), experiment (lower the Fractionator temperature to see what residue occurs and whether it produces the smudges; owner TBD); try a fix and monitor: not applicable. The team expects a sharp drop in complaints because the contaminants should have worked through production by 12 May, and asks a university lab to simulate rapid aging. Think beyond the fix: contaminated material could make molds sticky; other plants could be exposed; the cause of the cause was lightning, so review lightning protection and update the Fractionator restart procedure (clean, test and reach temperature before resuming) in all plants. (pp. 302, 315-316.)"
+        },
+        {
+          "id": "dc-debrief-stakeholder",
+          "kind": "debrief",
+          "title": "Explaining the logic to a stakeholder",
+          "body": "In demonstration part 2 the EVP walks the President through the reasoning rather than handing him an answer, and he reaches the same MPC from the visible tests and assumptions. Use it to show how process logic builds confidence and commitment without asking a stakeholder to become a Problem Analysis expert. (pp. 311-316.)"
+        }
+      ],
+      "stages": [
+        {
+          "id": "dc-discovery",
+          "title": "Discovery: find the cause your way",
+          "studentObjective": "Read the case and, as a team, decide the cause, describe how you reached it, and list three questions you want answered.",
+          "initialReleaseIds": [
+            "dc-assignment",
+            "dc-production-speed",
+            "dc-company",
+            "dc-products",
+            "dc-process",
+            "dc-shipping",
+            "dc-messages",
+            "dc-president-call"
+          ],
+          "optionalReleaseIds": [],
+          "intakeTargetIds": [
+            "problem.one-line",
+            "evidence.proof"
+          ],
+          "suggestedMinutes": 45,
+          "instructorContentIds": [
+            "dc-teach-discovery"
+          ],
+          "defaultDebriefEditPolicy": "open"
+        },
+        {
+          "id": "dc-describe",
+          "title": "Describe and specify the problem",
+          "studentObjective": "Write a one-object, one-deviation Problem Statement and a factual IS / IS NOT specification, with NMD where facts are unknown.",
+          "initialReleaseIds": [
+            "dc-specify-prompt"
+          ],
+          "optionalReleaseIds": [],
+          "intakeTargetIds": [
+            "problem.one-line",
+            "problem.object",
+            "problem.desired-state",
+            "problem.actual-state",
+            "kt.what-object",
+            "kt.what-deviation",
+            "kt.where-location",
+            "kt.where-on-object",
+            "kt.when-first-observed",
+            "kt.when-pattern",
+            "kt.when-description",
+            "kt.extent-population",
+            "kt.extent-size",
+            "kt.extent-count"
+          ],
+          "suggestedMinutes": null,
+          "instructorContentIds": [
+            "dc-teach-specification",
+            "dc-exemplar-specification"
+          ],
+          "defaultDebriefEditPolicy": "frozen"
+        },
+        {
+          "id": "dc-distinctions",
+          "title": "Identify possible causes with Distinctions and Changes",
+          "studentObjective": "Find valid Distinctions and dated Changes and turn them into complete possible cause statements.",
+          "initialReleaseIds": [
+            "dc-dc-prompt"
+          ],
+          "optionalReleaseIds": [],
+          "intakeTargetIds": [
+            "kt.what-object",
+            "kt.where-on-object",
+            "kt.when-first-observed",
+            "possible-cause"
+          ],
+          "suggestedMinutes": null,
+          "instructorContentIds": [
+            "dc-teach-distinctions",
+            "dc-exemplar-distinctions"
+          ],
+          "defaultDebriefEditPolicy": "frozen"
+        },
+        {
+          "id": "dc-test",
+          "title": "Test possible causes",
+          "studentObjective": "Test every possible cause against every IS / IS NOT pair, recording Y, N or specific assumptions, and choose a Most Probable Cause.",
+          "initialReleaseIds": [
+            "dc-test-prompt"
+          ],
+          "optionalReleaseIds": [],
+          "intakeTargetIds": [
+            "possible-cause",
+            "kt.what-object",
+            "kt.when-first-observed"
+          ],
+          "suggestedMinutes": null,
+          "instructorContentIds": [
+            "dc-debrief-testing"
+          ],
+          "defaultDebriefEditPolicy": "frozen"
+        },
+        {
+          "id": "dc-confirm",
+          "title": "Confirm the cause and think beyond the fix",
+          "studentObjective": "Plan how to confirm your Most Probable Cause, who does what by when, and think beyond the fix.",
+          "initialReleaseIds": [
+            "dc-confirm-prompt"
+          ],
+          "optionalReleaseIds": [],
+          "intakeTargetIds": [
+            "possible-cause"
+          ],
+          "suggestedMinutes": null,
+          "instructorContentIds": [
+            "dc-exemplar-resolution",
+            "dc-debrief-stakeholder"
+          ],
+          "defaultDebriefEditPolicy": "frozen"
+        }
+      ]
     }
   },
   {
