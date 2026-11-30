@@ -246,7 +246,7 @@ Returns the full protected Case Study record only after class authorization. Cas
 
 Requires the Student's issued classroom workspace capability. The server resolves active membership through `getStudentContext()`. It accepts no workspace selector and does not accept a legacy Standalone collaboration capability as substitute authority.
 
-Returns the metadata-only protected catalog.
+Returns the metadata-only protected catalog. Staged Case Studies (those with a `simulation`) are omitted: Students receive them only through the staged exercise endpoint.
 
 ### `POST /api/classes/case-studies/student`
 
@@ -386,7 +386,7 @@ Protected staged images and document pages. Query: `assetId` and, for a document
 
 ### Protected full-payload interaction
 
-When a class has a staged exercise record for Case Study X, Student `POST /api/classes/case-studies/student` must not return X's complete protected payload. The Student must use the staged exercise endpoint instead. This block remains after exercise completion; completing a simulation is not an implicit exemplar/model-answer release. Instructor full protected access remains class-scoped and unchanged, and unrelated protected resources keep their existing behavior.
+A Case Study with a `simulation` is never listed by Student `GET /api/classes/case-studies/student` and its complete payload is always refused by Student `POST` (409), whether or not an exercise exists (#317). When a class has a staged exercise record for Case Study X, Student `POST /api/classes/case-studies/student` must not return X's complete protected payload. The Student must use the staged exercise endpoint instead. This block remains after exercise completion; completing a simulation is not an implicit exemplar/model-answer release. Instructor full protected access remains class-scoped and unchanged, and unrelated protected resources keep their existing behavior.
 
 All exercise responses are private/no-store/no-referrer. Exercise state, releases, readiness, and checkpoints remain outside Intake serialization and collaboration revision state.
 

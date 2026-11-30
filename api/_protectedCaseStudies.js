@@ -84,7 +84,8 @@ function createProtectedCaseStudyHandler({
   authorize,
   unauthorizedMessage,
   blockPayload = null,
-  includeLaterProblem = false
+  includeLaterProblem = false,
+  listEntry = () => true
 }) {
   return async (req, res) => {
     if (!['GET', 'POST'].includes(req.method)) return methodNotAllowed(res);
@@ -99,7 +100,7 @@ function createProtectedCaseStudyHandler({
       if (req.method === 'GET') {
         return send(res, 200, {
           class: context.classroom,
-          caseStudies: catalog(manifest, { includeLaterProblem })
+          caseStudies: catalog(manifest.filter(listEntry), { includeLaterProblem })
         });
       }
 
@@ -164,7 +165,12 @@ export function studentCaseStudiesHandler({
     manifest,
     authorize: (repository, tokenHash) => repository.getStudentContext(tokenHash),
     unauthorizedMessage: 'Class resources not found.',
+    // #317: a staged Case Study reaches Students only stage by stage through
+    // the exercise API, so it is neither listed nor deliverable here, even
+    // before an Instructor creates its exercise.
+    listEntry: entry => !entry.simulation,
     blockPayload: async (repository, context, caseStudy) => {
+      if (caseStudy.simulation) return true;
       if (!context.internal?.classId || !repository.hasExerciseForClassCase) return false;
       return repository.hasExerciseForClassCase(context.internal.classId, caseStudy.id);
     }

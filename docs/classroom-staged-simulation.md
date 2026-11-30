@@ -390,6 +390,8 @@ While a class has an active staged exercise for Case Study X:
 
 Do not rely on the Student drawer hiding the full-case Apply button. The server must close the full-payload bypass for the active staged case.
 
+Since #317 (the first production staged case) the Student boundary is stricter: **a Case Study with a `simulation` is exercise-only for Students**. The Student catalog does not list it, and Student `POST /api/classes/case-studies/student` refuses its complete `state` before any exercise exists, during it, and after completion. Its participant material reaches Students only as released stage content. The authored first case and its source map: `docs/staged-case-distributor-complaints.md`.
+
 The Instructor Case Study load (`POST /api/classes/case-studies/assign`, #343) follows the same rule: it refuses (409 `staged-exercise-only`) any Case Study with a `simulation` or with a staged exercise in this class, and refuses every load (409 `exercise-active`) while a staged exercise in the class is not completed, so a load can neither leak complete state nor overwrite workspaces mid-exercise.
 
 A completed exercise still does not imply automatic exemplar release.

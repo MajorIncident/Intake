@@ -19,7 +19,7 @@ test('Distributor Complaints is protected PSDM, not silently published to Standa
   assert.equal(record.templateKind, 'case-study');
   assert.equal(record.libraryGroup, 'psdm');
   assert.equal(record.state.meta.intakeMode, 'general');
-  assert.equal(record.simulation, undefined);
+  assert.equal(record.simulation?.stages?.length, 5, 'staged for Classroom by #317 (exercise-only for Students)');
   assert.equal(TEMPLATE_MANIFEST.some(item => item.id === ID), false);
   assert.equal(STANDALONE_PUBLIC_CASE_STUDY_IDS.includes(ID), false);
 });

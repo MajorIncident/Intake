@@ -4,7 +4,7 @@ This is the **single live status document** for KT Intake. Other docs describe c
 
 Update it at every durable checkpoint and before handoff — see [`docs/playbooks/status-update.md`](docs/playbooks/status-update.md). Always re-verify against GitHub (main HEAD, open PRs/issues) before trusting it.
 
-_Last updated: 2026-11-20 (Issue #353 merge closeout; main SHA `0616f0b`, Vercel production READY; documentation checkpoint branch `docs/353-merged-case-library-status`)._
+_Last updated: 2026-11-30 (#317 first staged Case Study in draft PR #372 from `claude/intake-repo-audit-qii780`, based on `main` at `a110e55`)._
 
 ## Product context
 
@@ -55,16 +55,18 @@ Worked one at a time, in order:
 2. ~~**Instructor "Leave class" orphans the class** (#341)~~ — **done (#344)**: Leave asks for confirmation and explains the class keeps running; new **End class** confirms, revokes the class server-side for everyone, then clears the device.
 3. ~~**Instructor class controls** (#342)~~ — **done (PR #352, `9d7a200`)**: pause/allow joins, rename and guarded remove of teams, "Give each waiting Student their own workspace", one-time device-transfer code. Remaining: smoke-test steps 8a–8c after deploy.
 4. ~~**Instructor Case Study assignment** (#343)~~ — **done (PR #357, `9873458`)**: **Case Study for workspaces** loads a protected Case Study into all or one workspace (server-projected collaboration revision, no Student password), never replacing Student work without confirmation; live mode password shown. Classroom schema v3. Remaining: smoke-test step 8d after deploy.
-5. **Staged exercises not yet author-ready in production** — no approved authored Case Study has a `simulation`; protected asset engine #316 is merged but content, release/stage rights and #317 remain.
+5. **Staged exercises** — protected asset engine #316 merged; the first production staged Case Study (#317) is **in draft PR #372**.
    - ~~#316~~ **done (PR #358, `ac2f689`)**: server-only asset registry (`templates/assets/` → `api/_protected-assets.manifest.js`), Student/Instructor asset routes authorized by the current staged release, semantic tables and protected images/document pages in the Student case reference. Contract: `docs/classroom-protected-assets.md`. The production registry is empty until #317.
-   - #317 still needs product-owner-approved stage boundaries, official evidence pages/images, distribution rights and a tested simulation; the KT source repository and active Skill have been consulted, but this does not authorize shipping the original materials.
+   - #317 **Distributor Complaints is staged** (five official stages from PSDM Instructor Reference pp. 295-316 and the participant workbook, authored with the KT Application Coach Skill on 2026-11-30). Students get own-words participant facts and step prompts; the sample resolution is Program Leader reference only, so all reference answers are Instructor content and there are no optional Student releases. Staged cases are now exercise-only for Students. Source map and decisions: `docs/staged-case-distributor-complaints.md`. Remaining: owner review of the stage boundaries and text, merge, then a live multi-device rehearsal (#340).
+   - **No source page images were added** although the owner approved them: the participant workbook pages carry a per-recipient licensing watermark naming an individual and a distribution prohibition. Clean licensed exhibits remain #355.
+   - The KT Application Coach demonstration licence expires 2026-11-30 23:59 America/Toronto; further KT case authoring with the Skill needs a renewed release.
 6. **Load/pilot readiness** — **merged via PR #359 (`62cd9da`)**: an idle connected Student now makes **1.10 requests/s (measured; was 2.80)** via an adaptive collaboration poll (0.9 s only while someone in the workspace is active, else 3 s), 5 s presence, and 5 s Student status/coaching/exercise polls (10 s with no exercise). A 22-Student class drops from ≈ 680,000 to ≈ 270,000–490,000 invocations per 3-hour session. `tests/e2e/load-budget.spec.mjs` guards the budget. Remaining human decision: Vercel plan (see Pending human actions).
 
 ## Open issues (verified 2026-11-20)
 
 | Issue | State | Next requirement |
 | --- | --- | --- |
-| #317 First production staged KT Case Study | Open | Author/approve stage-specific evidence and media, then test real Classroom release |
+| #317 First production staged KT Case Study | In review | Distributor Complaints staged in draft PR #372; owner review of stage text, then live rehearsal |
 | #340 Classroom production environment and multi-device smoke | Open | Human configuration and role-by-role live acceptance |
 | #348 Existing saved Case Study Full-source audits | Open | Reconcile older exemplars against official case guidance |
 | #353 Case Library program | Open | Continue the remaining official cases, participant media and case governance |
